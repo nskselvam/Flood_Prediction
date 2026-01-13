@@ -1,0 +1,8 @@
+Water Volume Change Report
+========================
+Samples evaluated: 100
+LinearRegressor MSE (millions^2): 0.417502 R2=0.684805
+RandomForestRegressor MSE (millions^2): 0.366321 R2=0.723444
+Avg predicted deltaV (RandomForest) [million m^3]: 1.00979
+Overall increase in storage observed in evaluated period.
+Detailed report: reports/water_volume_report.csv

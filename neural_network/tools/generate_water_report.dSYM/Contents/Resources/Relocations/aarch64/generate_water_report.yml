@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     'neural_network/tools/generate_water_report'
+relocations:     []
+...
