@@ -82,3 +82,9 @@ Build and run the test programs from project root (macOS example):
 ---
 
 If you want, I can add a small GitHub Actions workflow to run the tests automatically on push. Would you like that? 
+
+
+
+cd /Users/sudharsans/Documents/Flood_Prediction
+clang++ -std=gnu++14 deforestation/deforestation_pipeline.cpp -o deforestation/deforestation_pipeline
+./deforestation/deforestation_pipeline

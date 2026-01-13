@@ -74,4 +74,37 @@ inline std::vector<WaterCSVSample> load_water_csv(const std::string& path, char 
     return out;
 }
 
+// Deforestation CSV sample: Sentinel-2 bands + NDVI + CO2
+struct DeforestationSample {
+    std::vector<double> features; // e.g., [B2,B3,B4,B8,NDVI,CO2]
+    int label; // 0 = no-deforestation, 1 = deforestation
+};
+
+// Loader for deforestation CSV: header expected, columns: B2,B3,B4,B8,NDVI,CO2,label
+inline std::vector<DeforestationSample> load_deforestation_csv(const std::string& path, char delim = ',') {
+    std::vector<DeforestationSample> out;
+    std::ifstream ifs(path);
+    if (!ifs) return out;
+    std::string line;
+    if (!std::getline(ifs, line)) return out; // header
+    while (std::getline(ifs, line)) {
+        if (line.empty()) continue;
+        std::stringstream ss(line);
+        std::string item;
+        std::vector<std::string> tokens;
+        while (std::getline(ss, item, delim)) {
+            tokens.push_back(item);
+        }
+        if (tokens.size() < 7) continue; // expect 6 features + label
+        DeforestationSample s;
+        s.features.resize(6);
+        for (int i = 0; i < 6; ++i) {
+            try { s.features[i] = std::stod(tokens[i]); } catch(...) { s.features[i] = 0.0; }
+        }
+        try { s.label = std::stoi(tokens[6]); } catch(...) { s.label = 0; }
+        out.push_back(s);
+    }
+    return out;
+}
+
 #endif // CSV_LOADER_HPP

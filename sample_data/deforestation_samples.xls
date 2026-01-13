@@ -1,0 +1,11 @@
+<html><body>
+<table border="1">
+<tr><th>B2</th><th>B3</th><th>B4</th><th>B8</th><th>NDVI</th><th>CO2</th><th>label</th></tr>
+<tr><td>12.3</td><td>18.4</td><td>20.1</td><td>80.2</td><td>0.72</td><td>1.1</td><td>0</td></tr>
+<tr><td>10.2</td><td>15.0</td><td>17.3</td><td>65.4</td><td>0.65</td><td>0.9</td><td>0</td></tr>
+<tr><td>8.1</td><td>12.2</td><td>14.0</td><td>48.5</td><td>0.52</td><td>0.8</td><td>0</td></tr>
+<tr><td>5.0</td><td>8.0</td><td>9.1</td><td>22.3</td><td>0.18</td><td>3.5</td><td>1</td></tr>
+<tr><td>6.2</td><td>9.1</td><td>10.4</td><td>28.6</td><td>0.25</td><td>4.2</td><td>1</td></tr>
+<!-- ... same rows as CSV (truncated for readability) -->
+</table>
+</body></html>
